@@ -28,7 +28,7 @@
   };
 
   const S = {
-    lang: store.get('am-lang') === 'en' ? 'en' : 'ar',
+    lang: store.get('am-lang2') === 'ar' ? 'ar' : 'en',
     impOrg: 'all', sk: 'bi:0', skG: 'all', wTheme: 'all', cCat: 'all',
     cAud: 'project', fName: '', fContact: '', fMsg: '',
     open: { kw: true }
@@ -268,7 +268,6 @@
     h('button', { class: cls, type: 'button', 'aria-label': T('ct_phone') + ': ' + ME.phone + '. ' + T('ct_phone_sub'), onclick: () => copyText(ME.phone) }, ico('phone', ''))
   ];
   function renderHero() {
-    $('#pcBadge').textContent = T('title_line').split('|')[0].trim();
     const s = $('#heroSocial'); s.textContent = ''; s.append(...socialLinks('soc'));
   }
 
@@ -706,8 +705,147 @@
     addEventListener('pointerup', () => cur.classList.remove('down'));
     const pill = $('.nav-pill');
     pill.addEventListener('pointermove', e => { const r = pill.getBoundingClientRect(); pill.style.setProperty('--nx', (e.clientX - r.left) + 'px'); });
-    tilt($('#pcard'), 12);
   }
+
+
+  /* ---------- hanging ID badge: verlet lanyard + card on a rigid arm ---------- */
+  const Badge = (() => {
+    const hero = $('#top'), stage = $('#heroPhoto'), cv = $('#strap'), el = $('#badge'), card = $('#bCard');
+    const ctx = cv.getContext('2d');
+    const N = 14, G = 0.3, DAMP = 0.992, IT = 12, STEP = 1000 / 120;
+    const LABEL = 'ANAS MAHROUS  •  DATA ANALYST  •  ';
+    let W = 0, H = 0, dpr = 1, ax = 0, ay = -40, L = 12, arm = 200, sw = 14;
+    let pts = [], B = null, drag = null, flip = 0, flipT = 0, tw = 0, running = false, visible = true, started = false, last = 0, acc = 0, raf = 0;
+    const active = () => stage.offsetParent !== null;
+    function measure() {
+      if (!active()) return false;
+      const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      W = hero.clientWidth; H = hero.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ax = sr.left - hr.left + sr.width / 2; ay = -40;
+      const bw = el.offsetWidth; sw = bw < 220 ? 15 : 18;
+      arm = 24 + bw * 0.7;
+      L = Math.max(6, (sr.top - hr.top + 8 - ay) / N);
+      return true;
+    }
+    function place(intro) {
+      const side = isAr() ? -1 : 1;
+      pts = [];
+      for (let i = 0; i <= N; i++) {
+        const x = intro ? ax + side * i * L * 0.85 : ax, y = intro ? ay - i * L * 0.35 : ay + i * L;
+        pts.push({ x, y, px: x, py: y });
+      }
+      const c = pts[N];
+      B = intro ? { x: c.x + side * arm * 0.9, y: c.y - arm * 0.3 } : { x: c.x, y: c.y + arm };
+      B.px = B.x; B.py = B.y;
+    }
+    function solve(a, b, len, wa, wb, slack) {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-4;
+      if (slack && d <= len) return;
+      const s = wa + wb; if (!s) return;
+      const k = (d - len) / d / s;
+      a.x += dx * k * wa; a.y += dy * k * wa; b.x -= dx * k * wb; b.y -= dy * k * wb;
+    }
+    function step() {
+      for (let i = 1; i <= N; i++) {
+        const p = pts[i], vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
+        p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + G;
+      }
+      let vx = (B.x - B.px) * DAMP, vy = (B.y - B.py) * DAMP;
+      const sp = Math.hypot(vx, vy); if (sp > 40) { vx *= 40 / sp; vy *= 40 / sp; }
+      B.px = B.x; B.py = B.y; B.x += vx; B.y += vy + G;
+      if (drag) { B.x += (drag.tx - B.x) * 0.3; B.y += (drag.ty - B.y) * 0.3; }
+      pts[0].x = ax; pts[0].y = ay;
+      for (let k = 0; k < IT; k++) {
+        for (let i = 0; i < N; i++) solve(pts[i], pts[i + 1], L, i === 0 ? 0 : 1, 1, true);
+        solve(pts[N], B, arm, 1, 0.3, false);
+      }
+    }
+    function strapPath() {
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < N; i++) { const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2; ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my); }
+      ctx.lineTo(pts[N].x, pts[N].y);
+    }
+    function draw(now) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      strapPath(); ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = sw + 5; ctx.stroke();
+      strapPath(); ctx.strokeStyle = '#2A5BC4'; ctx.lineWidth = sw; ctx.stroke();
+      strapPath(); ctx.strokeStyle = '#0E2253'; ctx.lineWidth = sw - 3; ctx.stroke();
+      /* name printed along the strap */
+      const seg = []; let total = 0;
+      for (let i = 0; i < N; i++) { const a = pts[i], b = pts[i + 1], l = Math.hypot(b.x - a.x, b.y - a.y); seg.push([a, b, l, total]); total += l; }
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${sw * 0.5}px Alexandria, sans-serif`; ctx.textBaseline = 'middle';
+      let s = 30, j = 0, si = 0;
+      while (s < total - 8) {
+        const ch = LABEL[j % LABEL.length], w = ctx.measureText(ch).width + 1.2;
+        while (si < seg.length - 1 && seg[si][3] + seg[si][2] < s) si++;
+        const [a, b, l, off] = seg[si], t = l ? (s - off) / l : 0;
+        ctx.save(); ctx.translate(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x)); ctx.fillText(ch, 0, 0); ctx.restore();
+        s += w; j++;
+      }
+      const c = pts[N], ang = Math.atan2(B.x - c.x, B.y - c.y);
+      el.style.transform = `translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px) rotate(${(-ang).toFixed(4)}rad)`;
+      const vx = B.x - B.px;
+      tw += (clamp(vx * 4, -55, 55) - tw) * 0.08;
+      flip += (flipT - flip) * (reduce ? 1 : 0.1);
+      const idle = reduce ? 0 : Math.sin(now / 1500) * 11;
+      const ry = flip * 180 + tw + idle;
+      card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      el.style.setProperty('--tw', ((ry % 360) / 6).toFixed(2));
+    }
+    function frame(now) {
+      raf = 0;
+      if (!running) return;
+      acc += Math.min(64, now - last); last = now;
+      let n = 0; while (acc >= STEP && n < 8) { step(); acc -= STEP; n++; }
+      draw(now);
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      const go = started && visible && !reduce && !document.hidden && active();
+      if (go && !running) { running = true; last = performance.now(); acc = 0; if (!raf) raf = requestAnimationFrame(frame); }
+      if (!go) running = false;
+    }
+    function toggleFlip() { flipT = flipT ? 0 : 1; if (reduce || !running) draw(performance.now()); }
+    function hxy(e) { const r = hero.getBoundingClientRect(); return [clamp(e.clientX - r.left, 8, W - 8), clamp(e.clientY - r.top, -60, H - 8)]; }
+    el.addEventListener('pointerdown', e => {
+      if (reduce || !B) return;
+      el.setPointerCapture(e.pointerId);
+      const [x, y] = hxy(e);
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0, ox: B.x - x, oy: B.y - y, tx: B.x, ty: B.y };
+      el.classList.add('drag');
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const [x, y] = hxy(e);
+      drag.tx = x + drag.ox; drag.ty = y + drag.oy;
+      drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy));
+    });
+    const end = () => {
+      if (!drag) return;
+      const tap = drag.moved < 6 && performance.now() - drag.t < 450;
+      drag = null; el.classList.remove('drag');
+      if (tap) toggleFlip();
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', e => { if (reduce) toggleFlip(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); } });
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }).observe(hero);
+    document.addEventListener('visibilitychange', sync);
+    let rt;
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => relayout(false), 150); });
+    function relayout(hard) {
+      if (!measure()) { running = false; return; }
+      if (hard || !B || reduce) place(false);
+      draw(performance.now()); sync();
+    }
+    return {
+      init() { if (measure()) { place(!reduce); draw(performance.now()); } },
+      start() { started = true; if (!B) relayout(true); sync(); },
+      relayout
+    };
+  })();
 
   /* ---------- scroll: rail, text reveals, story, timeline ---------- */
   function scrollTick() {
@@ -748,7 +886,7 @@
     SECTIONS.forEach(id => spy.observe($('#' + id)));
     document.addEventListener('click', downloadCV);
     document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { S.cAud = a.dataset.go; renderForm(); } });
-    $('#langBtn').addEventListener('click', () => { S.lang = isAr() ? 'en' : 'ar'; store.set('am-lang', S.lang); renderAll(); });
+    $('#langBtn').addEventListener('click', () => { S.lang = isAr() ? 'en' : 'ar'; store.set('am-lang2', S.lang); renderAll(); });
     $('#ctStart').addEventListener('click', () => openComposer());
     $('#fName').addEventListener('input', e => { S.fName = e.target.value; renderForm(); });
     $('#fContact').addEventListener('input', e => { S.fContact = e.target.value; renderForm(); });
@@ -765,9 +903,10 @@
     const done = () => {
       if (root.classList.contains('ready')) return;
       ld.classList.add('out'); root.classList.add('ready'); root.classList.remove('loading');
+      setTimeout(() => Badge.start(), 250);
       setTimeout(() => { ld.hidden = true; }, 1000);
     };
-    if (reduce) { ld.hidden = true; root.classList.add('ready'); return; }
+    if (reduce) { ld.hidden = true; root.classList.add('ready'); Badge.start(); return; }
     root.classList.add('loading');
     const t0 = performance.now();
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -781,7 +920,9 @@
     applyStatic(); renderHero(); renderAbout(); renderStory(); renderWork(); renderImpact();
     renderServices(); renderSkills(); renderExperience(); renderCreds(); renderContact(); renderFooter();
     startTyped(); watch(); scrollTick();
+    if (badgeReady) Badge.relayout(false);
   }
+  let badgeReady = false;
   const sections = () => SECTIONS.map(id => ({ id, label: UI0['nav_' + id] }));
   const ready = (async () => {
     CAP.dl = await cap('downloads');
@@ -797,6 +938,7 @@
     apply: () => { applyCfg(); renderAll(); }, save: saveCfg, blank: blankCfg,
     T, L, toast, copy: copyText, isAr, lang: () => S.lang, sections
   };
-  initLoader(); initNav(); initPointer();
   applyCfg(); renderAll();
+  Badge.init(); badgeReady = true;
+  initLoader(); initNav(); initPointer();
 })();

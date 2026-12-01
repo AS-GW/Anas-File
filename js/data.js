@@ -189,6 +189,9 @@ const UI = {
   menu_close: { ar: 'إغلاق القائمة', en: 'Close menu' },
   loading: { ar: 'جارٍ التحميل', en: 'Loading' },
   srv_see: { ar: 'الخدمات التي أقدمها', en: 'Services I offer' },
+  badge_hint: { ar: 'اسحب البطاقة، واضغط عليها لتقلبها', en: 'Drag the card. Tap it to flip.' },
+  badge_aria: { ar: 'بطاقة تعريف أنس محروس. اضغط لقلبها', en: 'Anas Mahrous ID card. Press to flip it.' },
+  qr_scan: { ar: 'امسح الرمز لزيارة ملف أعمالي', en: 'Scan to visit my portfolio' },
   to_top: { ar: 'العودة للأعلى', en: 'Back to top' },
   foot: { ar: '© 2026 أنس مالك محروس. المملكة العربية السعودية.', en: '© 2026 Anas Malik Mahrous. Saudi Arabia.' }
 };

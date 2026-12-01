@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ملف أعمال أنس محروس</title>
+<title>Anas Mahrous Portfolio</title>
 <meta name="description" content="Anas Mahrous, data analyst: Power BI dashboards, business intelligence, process reengineering and Odoo ERP. أنس مالك محروس، محلل بيانات.">
 <meta name="theme-color" content="#050A16">
 <link rel="canonical" href="https://as-gw.github.io/Anas-File/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://as-gw.github.io/Anas-File/">
-<meta property="og:title" content="أنس مالك محروس | محلل بيانات">
-<meta property="og:description" content="ملف أعمال وتعريف شخصي: لوحات Power BI، نمذجة البيانات، تحسين العمليات وأنظمة Odoo ERP.">
+<meta property="og:title" content="Anas Malik Mahrous | Data Analyst">
+<meta property="og:description" content="Portfolio of Anas Mahrous: Power BI dashboards, data modeling, process improvement and Odoo ERP. Arabic and English.">
 <meta property="og:image" content="https://as-gw.github.io/Anas-File/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="ar_SA">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-try{var l=localStorage.getItem('am-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}
+try{if(localStorage.getItem('am-lang2')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}
 document.documentElement.classList.add('js');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,14 +85,33 @@ document.documentElement.classList.add('js');
           <a class="btn btn-ghost" href="#services" data-i18n="srv_see"></a>
         </div>
       </div>
-      <figure class="pcard" id="heroPhoto">
-        <div class="pcard-in" id="pcard">
-          <span class="pc-grid" aria-hidden="true"></span>
-          <img src="assets/anas.webp" width="840" height="1050" alt="" data-i18n-attr="alt:photo_alt" decoding="async">
-          <i class="corner c1" aria-hidden="true"></i><i class="corner c2" aria-hidden="true"></i><i class="corner c3" aria-hidden="true"></i><i class="corner c4" aria-hidden="true"></i>
-          <figcaption class="pc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span id="pcBadge"></span></figcaption>
+      <div class="stage" id="heroPhoto">
+        <canvas class="strap" id="strap" aria-hidden="true"></canvas>
+        <div class="badge" id="badge" role="button" tabindex="0" dir="ltr" data-i18n-attr="aria-label:badge_aria">
+          <span class="b-clip" aria-hidden="true"></span>
+          <div class="b-card" id="bCard" aria-hidden="true">
+            <div class="b-face b-front">
+              <span class="b-slot"></span>
+              <div class="b-head"><img src="assets/logo.png" alt="" width="52" height="41"><span>ID · 2026</span></div>
+              <p class="b-word">DATA<br>ANALYST</p>
+              <img class="b-photo" src="assets/anas.webp" alt="" width="840" height="1050" decoding="async" draggable="false">
+              <span class="b-vert">PORTFOLIO</span>
+              <div class="b-name"><b>ANAS MAHROUS</b><span>POWER BI · BUSINESS INTELLIGENCE</span></div>
+              <i class="b-gloss"></i>
+            </div>
+            <div class="b-face b-back">
+              <span class="b-slot"></span>
+              <img class="b-logo" src="assets/logo.png" alt="" width="52" height="41">
+              <img class="b-qr" src="assets/qr.svg" alt="" width="33" height="33" draggable="false">
+              <p class="b-scan" data-i18n="qr_scan"></p>
+              <p class="b-ar">أنس مالك محروس</p>
+              <div class="b-url">as-gw.github.io/Anas-File</div>
+              <i class="b-gloss"></i>
+            </div>
+          </div>
         </div>
-      </figure>
+        <p class="b-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5v-1a1.5 1.5 0 013 0V11m0-1v-.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-.6a6 6 0 01-4.7-2.3L4.3 15.4a1.6 1.6 0 012.4-2.1L9 15.5V11"/></svg><span data-i18n="badge_hint"></span></p>
+      </div>
     </div>
   </section>
 
