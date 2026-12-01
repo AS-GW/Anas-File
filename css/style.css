@@ -136,7 +136,29 @@ html.js .rv{opacity:0;transform:translateY(32px);filter:blur(6px);transition:opa
 html.js .rv.in{opacity:1;transform:none;filter:none}
 
 /* ---------- section heads with the scroll-driven reveal ---------- */
-.sec{position:relative;padding-block:clamp(84px,11vw,150px)}
+.sec{position:relative;isolation:isolate;padding-block:clamp(84px,11vw,150px)}
+/* a glow and a divider open every section; the node fills as you read through it */
+#main>.sec::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;height:min(460px,60%);background:radial-gradient(55% 100% at 50% 0%,rgba(47,123,255,.15),transparent 72%);pointer-events:none}
+.sdiv{position:absolute;top:0;left:50%;z-index:2;translate:-50% -50%;width:min(1180px,100% - 2*var(--gut));display:flex;align-items:center;gap:16px;padding-block:14px}
+.sdiv::before{content:"";position:absolute;inset:0;background:radial-gradient(140px 60px at var(--mx,50%) 50%,rgba(102,168,255,.28),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.sdiv:hover::before{opacity:1}
+.sd-l{position:relative;flex:1;height:2px;border-radius:2px;overflow:hidden;box-shadow:0 0 12px rgba(47,123,255,.35);background:linear-gradient(90deg,transparent,rgba(102,168,255,.95));transform:scaleX(0);transform-origin:right;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .15s}
+.sd-l+.sd-n+.sd-l{background:linear-gradient(270deg,transparent,rgba(102,168,255,.95));transform-origin:left}
+html[dir=rtl] .sd-l{background:linear-gradient(270deg,transparent,rgba(102,168,255,.95));transform-origin:left}
+html[dir=rtl] .sd-l+.sd-n+.sd-l{background:linear-gradient(90deg,transparent,rgba(102,168,255,.95));transform-origin:right}
+.sdiv.in .sd-l{transform:scaleX(1)}
+.sd-l::after{content:"";position:absolute;top:-1px;bottom:-1px;width:120px;left:-120px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:drop-shadow(0 0 4px var(--acc));opacity:0}
+.sdiv.in .sd-l::after{opacity:1;animation:streak 3.6s cubic-bezier(.5,0,.5,1) 1.4s infinite}
+.sd-l+.sd-n+.sd-l::after,html[dir=rtl] .sd-l::after{animation-direction:reverse}
+html[dir=rtl] .sd-l+.sd-n+.sd-l::after{animation-direction:normal}
+@keyframes streak{to{left:100%}}
+.sd-n{position:relative;flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:conic-gradient(from 0deg,var(--acc-l) calc(var(--p,0)*1turn),rgba(140,170,230,.16) 0);box-shadow:0 0 0 5px rgba(47,123,255,.08),0 0 26px rgba(47,123,255,.35);scale:0;transition:scale .7s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.sdiv.in .sd-n{scale:1}
+.sd-n b{position:absolute;inset:3px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 30%,#10224A,#060C1C);font:700 .9rem/1 var(--font-d);color:#fff;letter-spacing:.04em}
+.sd-n::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid var(--acc-l);opacity:0}
+.sdiv.in .sd-n::after{animation:ring 2.8s ease-out 1s infinite}
+@keyframes ring{0%{opacity:.7;scale:1}70%,100%{opacity:0;scale:1.9}}
+.sdiv:hover .sd-n{box-shadow:0 0 0 6px rgba(47,123,255,.12),0 0 30px rgba(47,123,255,.55)}
 .sec-head{display:grid;gap:14px;margin-block-end:clamp(34px,5vw,58px);max-width:780px}
 .sec-head.center{margin-inline:auto;justify-items:center}
 .sec-head h2{font-size:clamp(2.3rem,5.8vw,4.3rem);font-weight:700;line-height:1.22;color:var(--acc-l)}
@@ -177,7 +199,7 @@ html.ready .nw>span{opacity:1;transform:none;filter:none}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:6px}
 
 /* the hanging ID badge: a lanyard simulated in JS, the card is a 3D two-sided element */
-.hero{position:relative}
+.hero{position:relative;overflow-x:clip}
 .stage{justify-self:center;width:min(420px,100%);height:clamp(470px,70vh,620px);display:flex;align-items:flex-end;justify-content:center;--bw:276px}
 .hero.no-photo .stage{display:none}
 .strap{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
@@ -630,6 +652,8 @@ html[lang=en] .ft-cols h3{letter-spacing:.2em;text-transform:uppercase;font-size
   .proc-steps li{opacity:1;transform:none}
   .proc-line i{transform:none}
   .tl::after{height:calc(100% - 28px)}
+  .sd-l{transform:none}
+  .sd-n{scale:1}
 }
 @media (forced-colors:active){
   .split .u,.nw>span,.sc-big .a,.ft-big span,.proc-h .a,.sc-fin .a,.ld-name{color:CanvasText;background:none}

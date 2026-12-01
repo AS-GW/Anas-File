@@ -186,7 +186,7 @@
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   function watch(r = document) {
-    $$('.rv,.nt,.tl-item', r).forEach(el => {
+    $$('.rv,.nt,.tl-item,.sdiv', r).forEach(el => {
       if (el.dataset.w) return;
       el.dataset.w = '1';
       if (reduce) { el.classList.add('in'); $$('.count', el).forEach(animateCount); } else io.observe(el);
@@ -647,6 +647,29 @@
     setTimeout(() => $('#fMsg').focus({ preventScroll: true }), reduce ? 0 : 120);
   }
 
+  /* ---------- section dividers ---------- */
+  function renderDividers() {
+    let n = 0;
+    $$('#main > .sec').forEach(sec => {
+      let d = $(':scope > .sdiv', sec);
+      if (!d) {
+        d = h('div', { class: 'sdiv', 'aria-hidden': 'true' }, h('i', { class: 'sd-l' }), h('span', { class: 'sd-n' }, h('b')), h('i', { class: 'sd-l' }));
+        d.addEventListener('pointermove', e => { const r = d.getBoundingClientRect(); d.style.setProperty('--mx', (e.clientX - r.left) + 'px'); });
+        sec.prepend(d);
+      }
+      if (!sec.hidden) $('b', d).textContent = pad(++n);
+    });
+  }
+  function dividerTick(vh) {
+    $$('#main > .sec').forEach(sec => {
+      if (sec.hidden) return;
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      const d = $(':scope > .sdiv', sec);
+      if (d) d.style.setProperty('--p', clamp((vh * 0.6 - r.top) / r.height, 0, 1).toFixed(3));
+    });
+  }
+
   /* ---------- footer ---------- */
   function renderFooter() {
     const nav = $('#ftNav'); nav.textContent = '';
@@ -816,7 +839,7 @@
     function hxy(e) { const r = hero.getBoundingClientRect(); return [clamp(e.clientX - r.left, 8, W - 8), clamp(e.clientY - r.top, -60, H - 8)]; }
     el.addEventListener('pointerdown', e => {
       if (reduce || !B) return;
-      el.setPointerCapture(e.pointerId);
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or finished pointer */ }
       const [x, y] = hxy(e);
       drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0, ox: B.x - x, oy: B.y - y, tx: B.x, ty: B.y };
       el.classList.add('drag');
@@ -864,6 +887,7 @@
       storyTick();
     }
     tlProgress();
+    dividerTick(vh);
   }
   let ticking = false;
   const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; scrollTick(); }); };
@@ -923,7 +947,7 @@
   /* ---------- boot ---------- */
   function renderAll() {
     applyStatic(); renderHero(); renderAbout(); renderStory(); renderWork(); renderImpact();
-    renderServices(); renderSkills(); renderExperience(); renderCreds(); renderContact(); renderFooter();
+    renderServices(); renderSkills(); renderExperience(); renderCreds(); renderContact(); renderFooter(); renderDividers();
     startTyped(); watch(); scrollTick();
     if (badgeReady) Badge.relayout(false);
   }
