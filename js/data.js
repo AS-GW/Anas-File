@@ -43,12 +43,12 @@ const UI = {
 
   about_h: { ar: 'من أنا', en: 'About me' },
   about_p1: {
-    ar: 'أنا أنس، محلل بيانات ومصمم واجهات وتجربة مستخدم (UI/UX) من المملكة العربية السعودية. أحوّل المتطلبات الإدارية إلى لوحات مؤشرات وواجهات أنظمة منسّقة وسهلة الاستخدام، ونماذج بيانات يعتمد عليها صاحب القرار.',
-    en: "I'm Anas, a data analyst and UI/UX designer in Saudi Arabia. I turn business requirements into KPI dashboards, clean and easy-to-use system interfaces, and data models that decision-makers can rely on."
+    ar: 'أنا أنس، محلل بيانات ومصمم واجهات وتجربة مستخدم (UI/UX)، بخبرة تزيد على 6 سنوات في تحليل البيانات وذكاء الأعمال (BI) والتحول الرقمي. أعمل بـ Power BI وDAX وSQL ونمذجة البيانات وExcel المتقدم وإعادة هندسة العمليات (BPR)، وأصمم واجهات واضحة وسهلة الاستخدام لكل أنواع الأنظمة، ومنها Odoo ERP.',
+    en: "I'm Anas, a data analyst and UI/UX designer with 6+ years of experience in data analysis, business intelligence (BI) and digital transformation. I work with Power BI, DAX, SQL, data modeling, Advanced Excel and business process reengineering (BPR), and I design clear, easy-to-use interfaces for all kinds of systems, Odoo ERP included."
   },
   about_p2: {
-    ar: 'بدأت بإدخال البيانات والأرشفة الرقمية، ثم وصلت إلى بناء لوحات Power BI تنفيذية وتصميم واجهات الأنظمة لكل أنواعها، ومنها Odoo ERP، وتوثيق مسارات العمل في جهة وقفية. أحمل ماجستير علوم البيانات وتقنية المعلومات من الجامعة الأوروبية الدولية في باريس، واعتماد PMI-PBA في تحليل الأعمال.',
-    en: 'I started with data entry and digital archiving, then moved on to executive Power BI dashboards, interface design for all kinds of systems (Odoo ERP among them) and workflow documentation at an endowment organization. I hold a Master\'s in Data Science & IT from European International University in Paris and the PMI-PBA business analysis credential.'
+    ar: 'بنيت أكثر من 26 لوحة Power BI تنفيذية، ووحّدت أكثر من 100 إجراء عمل، وأتمتُّ متابعة أكثر من 50 مشروعاً بنسبة تسليم في الموعد بلغت 95%. أحمل ماجستير علوم البيانات وتقنية المعلومات، وأحوّل متطلبات الأعمال إلى رؤى قابلة للتنفيذ تدعم التخطيط الاستراتيجي وإدارة الأداء.',
+    en: "I have built 26+ executive Power BI dashboards, standardized 100+ workflows, and automated project tracking for 50+ projects with a 95% on-time delivery rate. I hold a Master's degree in Data Science & IT, and I turn business requirements into actionable insights for strategic planning and performance management."
   },
 
   impact_h: { ar: 'إنجازات بأرقام من واقع العمل', en: 'Results in numbers, from real work' },
