@@ -25,9 +25,9 @@ const UI = {
   lang_aria: { ar: 'Switch to English', en: 'التبديل إلى العربية' },
   menu_aria: { ar: 'القائمة', en: 'Menu' },
   name: { ar: 'أنس مالك محروس', en: 'Anas Malik Mahrous' },
-  title_line: { ar: 'محلل بيانات | ذكاء الأعمال | التحول الرقمي', en: 'Data Analyst | Business Intelligence | Digital Transformation' },
+  title_line: { ar: 'محلل بيانات | مصمم واجهات UI/UX | ذكاء الأعمال', en: 'Data Analyst | UI/UX Designer | Business Intelligence' },
   kicker: { ar: 'ملف أعمال وتعريف شخصي', en: 'Portfolio and personal profile' },
-  h1: { ar: 'أحوّل بيانات جهتك إلى قرارات واضحة', en: 'I turn organizational data into clear decisions' },
+  h1: { ar: 'أحوّل البيانات إلى قرارات، والأنظمة إلى واجهات واضحة', en: 'I turn data into decisions, and systems into clear interfaces' },
   spec_prefix: { ar: 'أتخصص في', en: 'I specialize in' },
   lede: {
     ar: 'محلل بيانات بخبرة تتجاوز ست سنوات في ذكاء الأعمال والتحول الرقمي. بنيت أكثر من 26 لوحة Power BI تنفيذية، ووحّدت أكثر من 100 مسار عمل، وتابعت أكثر من 50 مشروعاً بنسبة تسليم في الموعد 95%.',
@@ -43,12 +43,12 @@ const UI = {
 
   about_h: { ar: 'من أنا', en: 'About me' },
   about_p1: {
-    ar: 'أنا أنس، محلل بيانات من المملكة العربية السعودية. أحوّل المتطلبات الإدارية إلى لوحات مؤشرات وتقارير ونماذج بيانات يعتمد عليها صاحب القرار.',
-    en: "I'm Anas, a data analyst in Saudi Arabia. I turn business requirements into KPI dashboards, reports and data models that decision-makers can rely on."
+    ar: 'أنا أنس، محلل بيانات ومصمم واجهات وتجربة مستخدم (UI/UX) من المملكة العربية السعودية. أحوّل المتطلبات الإدارية إلى لوحات مؤشرات وواجهات أنظمة منسّقة وسهلة الاستخدام، ونماذج بيانات يعتمد عليها صاحب القرار.',
+    en: "I'm Anas, a data analyst and UI/UX designer in Saudi Arabia. I turn business requirements into KPI dashboards, clean and easy-to-use system interfaces, and data models that decision-makers can rely on."
   },
   about_p2: {
-    ar: 'بدأت بإدخال البيانات والأرشفة الرقمية، ثم وصلت إلى بناء لوحات Power BI تنفيذية وتخصيص نظام Odoo ERP وتوثيق مسارات العمل في جهة وقفية. أحمل ماجستير علوم البيانات وتقنية المعلومات من الجامعة الأوروبية الدولية في باريس، واعتماد PMI-PBA في تحليل الأعمال.',
-    en: 'I started with data entry and digital archiving, then moved on to executive Power BI dashboards, Odoo ERP customization and workflow documentation at an endowment organization. I hold a Master\'s in Data Science & IT from European International University in Paris and the PMI-PBA business analysis credential.'
+    ar: 'بدأت بإدخال البيانات والأرشفة الرقمية، ثم وصلت إلى بناء لوحات Power BI تنفيذية وتصميم واجهات الأنظمة لكل أنواعها، ومنها Odoo ERP، وتوثيق مسارات العمل في جهة وقفية. أحمل ماجستير علوم البيانات وتقنية المعلومات من الجامعة الأوروبية الدولية في باريس، واعتماد PMI-PBA في تحليل الأعمال.',
+    en: 'I started with data entry and digital archiving, then moved on to executive Power BI dashboards, interface design for all kinds of systems (Odoo ERP among them) and workflow documentation at an endowment organization. I hold a Master\'s in Data Science & IT from European International University in Paris and the PMI-PBA business analysis credential.'
   },
 
   impact_h: { ar: 'إنجازات بأرقام من واقع العمل', en: 'Results in numbers, from real work' },
@@ -123,7 +123,7 @@ const UI = {
   steps_h: { ar: 'كيف يسير المشروع', en: 'How a project runs' },
 
   ct_h: { ar: 'لنعمل معاً', en: "Let's work together" },
-  ct_p: { ar: 'أقدّم خدمات تحليل البيانات ولوحات المؤشرات وتحسين العمليات. اختر ما تحتاجه واكتب رسالتك، ثم أرسلها عبر واتساب أو البريد.', en: 'I offer data analysis, KPI dashboards and process improvement. Pick what you need, write your message, then send it by WhatsApp or email.' },
+  ct_p: { ar: 'أقدّم خدمات تحليل البيانات ولوحات المؤشرات وتصميم واجهات الأنظمة (UI/UX) وتحسين العمليات. اختر ما تحتاجه واكتب رسالتك، ثم أرسلها عبر واتساب أو البريد.', en: 'I offer data analysis, KPI dashboards, system interface design (UI/UX) and process improvement. Pick what you need, write your message, then send it by WhatsApp or email.' },
   ct_wa_note: { ar: 'أسرع طريقة للتواصل', en: 'Fastest way to reach me' },
   ct_step1: { ar: 'ما الذي تحتاجه؟', en: 'What do you need?' },
   ct_step2: { ar: 'بياناتك', en: 'Your details' },
@@ -182,7 +182,7 @@ const UI = {
   ft_l1: { ar: 'لنحوّل', en: "Let's turn" },
   ft_l2: { ar: 'بياناتك إلى', en: 'your data into' },
   ft_l3: { ar: 'قرارات واضحة.', en: 'clear decisions.' },
-  ft_p: { ar: 'البيانات الجيدة يجب أن تكون واضحة وسهلة الاستخدام. أبني لوحات ونماذج بيانات وإجراءات تساعد جهتك على اتخاذ قرار أسرع وأدق.', en: 'Good data should be clear and easy to use. I build dashboards, data models and procedures that help your organization decide faster and better.' },
+  ft_p: { ar: 'البيانات الجيدة والواجهات الجيدة يجب أن تكون واضحة وسهلة الاستخدام. أبني لوحات وواجهات أنظمة ونماذج بيانات تساعد جهتك على اتخاذ قرار أسرع وأدق.', en: 'Good data and good interfaces should be clear and easy to use. I build dashboards, system interfaces, data models and procedures that help your organization decide faster and better.' },
   ft_nav: { ar: 'التنقل', en: 'Navigation' },
   ft_build: { ar: 'ما أقدّمه', en: 'What I deliver' },
   ft_social: { ar: 'حساباتي', en: 'Find me' },
@@ -211,12 +211,13 @@ const AUD = {
 };
 
 const TYPED = {
-  ar: ['محلل بيانات', 'مطوّر لوحات Power BI', 'محلل أعمال وعمليات', 'مخصّص أنظمة Odoo ERP'],
-  en: ['Data Analyst', 'Power BI Developer', 'Business and Process Analyst', 'Odoo ERP Specialist']
+  ar: ['محلل بيانات', 'مصمم واجهات وتجربة مستخدم UI/UX', 'مطوّر لوحات Power BI', 'محلل أعمال وعمليات'],
+  en: ['Data Analyst', 'UI/UX Designer', 'Power BI Developer', 'Business and Process Analyst']
 }
 
 const FACTS = [
   { k: { ar: 'الدور الحالي', en: 'Current role' }, v: { ar: 'محلل بيانات ومصمم جرافيك', en: 'Data Analyst & Graphic Designer' }, s: { ar: 'KAWAQF، منذ ديسمبر 2020', en: 'KAWAQF, since December 2020' } },
+  { k: { ar: 'التخصص', en: 'Specialty' }, v: { ar: 'تحليل البيانات وتصميم الواجهات UI/UX', en: 'Data analysis and UI/UX design' }, s: { ar: 'واجهات منسّقة لكل أنواع الأنظمة والمنصات', en: 'Consistent interfaces for every kind of system and platform' } },
   { k: { ar: 'الموقع', en: 'Location' }, v: { ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' } },
   { k: { ar: 'التعليم', en: 'Education' }, v: { ar: 'ماجستير علوم البيانات وتقنية المعلومات', en: "Master's in Data Science & IT" }, s: { ar: 'وبكالوريوس نظم المعلومات الإدارية', en: "and a Bachelor's in Management Information Systems" } },
   { k: { ar: 'اللغات', en: 'Languages' }, v: { ar: 'العربية لغة أم', en: 'Arabic (native)' }, s: { ar: 'والإنجليزية بمستوى مهني', en: 'English (professional)' } },
@@ -230,9 +231,9 @@ const PILLARS = [
   { ic: 'flow', t: { ar: 'تحليل الأعمال وتحسين العمليات', en: 'Business analysis and process improvement' },
     d: { ar: 'من جمع المتطلبات إلى رسم المخططات الانسيابية وتوثيق الإجراءات وتوحيدها.', en: 'From requirements gathering to flowcharts, then documenting and standardizing procedures.' },
     tags: ['BPR', 'SOP', { ar: 'مخططات انسيابية', en: 'Flowcharts' }] },
-  { ic: 'gear', t: { ar: 'الأنظمة والتحول الرقمي', en: 'Systems and digital transformation' },
-    d: { ar: 'تخصيص Odoo ERP وربط الإجراءات، وأتمتة متابعة المشاريع، وأرشفة الملفات رقمياً.', en: 'Customizing Odoo ERP, tracking projects with automation, and digitizing paper archives.' },
-    tags: ['Odoo ERP', 'Asana', { ar: 'أرشفة رقمية', en: 'Digital archiving' }] }
+  { ic: 'layout', t: { ar: 'تصميم الواجهات وتجربة المستخدم', en: 'UI/UX design' },
+    d: { ar: 'واجهات منسّقة وسهلة الاستخدام لكل أنواع الأنظمة، من لوحات البيانات إلى المنصات وأنظمة ERP.', en: 'Consistent, easy-to-use interfaces for every kind of system, from dashboards to platforms and ERP.' },
+    tags: ['UI/UX', { ar: 'واجهات الأنظمة', en: 'System interfaces' }, 'HTML / CSS / JS'] }
 ];
 
 const ORG = {
@@ -271,7 +272,7 @@ const ROWS = [
 ];
 
 const EXPERIENCE = [
-  { row: 'kw', tools: ['Power BI', 'DAX', 'Odoo ERP', 'Asana', 'HTML / CSS / JS'], open: true,
+  { row: 'kw', tools: ['Power BI', 'DAX', 'UI/UX', 'HTML / CSS / JS', 'Odoo ERP', 'Asana'], open: true,
     b: [
       { ar: 'بنيت أكثر من 26 لوحة Power BI تفاعلية باستخدام DAX ونمذجة البيانات لمتابعة مؤشرات الجهة، مع ضمان دقة البيانات ودعم قرارات الإدارة التنفيذية.', en: 'Built 26+ interactive Power BI dashboards using DAX and data modeling to track organizational KPIs, ensuring data accuracy and enabling data-driven executive decisions.' },
       { ar: 'صممت أكثر من 103 مخططات انسيابية متعددة الإدارات لرسم مسارات العمل وتوثيقها وتوحيدها، وتقليل أوجه القصور في الإجراءات.', en: 'Designed 103+ cross-functional flowcharts to map, document and standardize workflows, reducing process inefficiencies.' },
@@ -314,6 +315,15 @@ const SKILL_GROUPS = [
     { n: 'Microsoft Office', ev: [] },
     { n: { ar: 'التحليلات المدعومة بالذكاء الاصطناعي', en: 'AI-assisted analytics' }, ev: ['cert_ai'] }
   ] },
+  { id: 'web', t: { ar: 'تصميم الواجهات وتجربة المستخدم (UI/UX)', en: 'UI/UX design' }, fb: ['portfolio', 'kw_web'], skills: [
+    { n: { ar: 'تصميم واجهات المستخدم (UI)', en: 'User interface design (UI)' }, ev: ['portfolio', 'kw_web'] },
+    { n: { ar: 'تجربة المستخدم (UX)', en: 'User experience (UX)' }, ev: [] },
+    { n: { ar: 'تنسيق الواجهات وأنظمة التصميم', en: 'Layout and design systems' }, ev: ['portfolio'] },
+    { n: { ar: 'واجهات الأنظمة وERP، ومنها Odoo', en: 'System and ERP interfaces, Odoo included' }, ev: ['kw_odoo'] },
+    { n: { ar: 'تطوير الواجهات (HTML, CSS, JavaScript)', en: 'Front-end build (HTML, CSS, JavaScript)' }, ev: ['kw_web', 'cert_web'] },
+    { n: 'Adobe Creative Suite', ev: ['kw_role', 'cert_gd'] },
+    { n: 'Canva', ev: ['kw_role'] }
+  ] },
   { id: 'ba', t: { ar: 'تحليل الأعمال وتحسين العمليات', en: 'Business analysis and process improvement' }, fb: ['kw_flow', 'mda_ops'], skills: [
     { n: { ar: 'جمع المتطلبات', en: 'Requirements gathering' }, ev: ['cert_ba', 'mda_ops'] },
     { n: { ar: 'إعادة هندسة العمليات (BPR)', en: 'Business process reengineering (BPR)' }, ev: ['cert_ba', 'kw_flow', 'mda_ops'] },
@@ -322,7 +332,7 @@ const SKILL_GROUPS = [
     { n: { ar: 'توثيق إجراءات العمل (SOP)', en: 'SOP documentation' }, ev: ['mda_ops', 'kw_flow'] },
     { n: { ar: 'أتمتة سير العمل', en: 'Workflow automation' }, ev: ['kw_asana', 'kw_odoo'] }
   ] },
-  { id: 'sys', t: { ar: 'الأنظمة وإدارة المشاريع', en: 'ERP, systems and project management' }, fb: ['kw_odoo', 'kw_asana'], skills: [
+  { id: 'sys', t: { ar: 'الأنظمة وإدارة المشاريع', en: 'Systems and project management' }, fb: ['kw_odoo', 'kw_asana'], skills: [
     { n: { ar: 'تخصيص Odoo ERP', en: 'Odoo ERP customization' }, ev: ['kw_odoo', 'cert_erp'] },
     { n: { ar: 'ربط الأنظمة', en: 'System integration' }, ev: ['kw_odoo'] },
     { n: { ar: 'حوكمة البيانات', en: 'Data governance' }, ev: [] },
@@ -330,11 +340,6 @@ const SKILL_GROUPS = [
     { n: 'Asana', ev: ['kw_asana'] },
     { n: 'Agile', ev: [] },
     { n: { ar: 'متابعة المشاريع', en: 'Project tracking' }, ev: ['kw_asana', 'mda_fin'] }
-  ] },
-  { id: 'web', t: { ar: 'الويب والتصميم', en: 'Web and design' }, fb: ['kw_web', 'cert_web'], skills: [
-    { n: { ar: 'تصميم واجهات الويب (HTML, CSS, JavaScript)', en: 'Front-end web design (HTML, CSS, JavaScript)' }, ev: ['kw_web', 'cert_web'] },
-    { n: 'Adobe Creative Suite', ev: ['kw_role', 'cert_gd'] },
-    { n: 'Canva', ev: ['kw_role'] }
   ] },
   { id: 'cloud', t: { ar: 'السحابة والأمن', en: 'Cloud and security' }, fb: ['cert_gcp', 'cert_sec'], skills: [
     { n: { ar: 'هندسة Google Cloud', en: 'Google Cloud architecture' }, ev: ['cert_gcp'] },
@@ -398,10 +403,10 @@ const CERTS = [
 
 const SERVICES = [
   { ic: 'chart', t: { ar: 'لوحات Power BI ومؤشرات الأداء', en: 'Power BI dashboards and KPI reporting' }, d: { ar: 'لوحات تفاعلية بنماذج بيانات وصياغة DAX تعرض مؤشرات جهتك بوضوح.', en: 'Interactive dashboards with data models and DAX that show your KPIs clearly.' }, msg: { ar: 'أحتاج لوحة Power BI ومؤشرات أداء.', en: 'I need a Power BI dashboard and KPI reporting.' } },
+  { ic: 'layout', t: { ar: 'تصميم واجهات الأنظمة وتجربة المستخدم (UI/UX)', en: 'System interface and UX design (UI/UX)' }, d: { ar: 'واجهات منسّقة وسهلة الاستخدام لكل أنواع الأنظمة: لوحات البيانات والمنصات وأنظمة ERP مثل Odoo.', en: 'Consistent, easy-to-use interfaces for every kind of system: data dashboards, platforms and ERP systems such as Odoo.' }, msg: { ar: 'أحتاج تصميم واجهات وتجربة مستخدم لنظام أو منصة.', en: 'I need interface and UX design for a system or platform.' } },
   { ic: 'db', t: { ar: 'نمذجة البيانات وتجهيزها', en: 'Data modeling and preparation' }, d: { ar: 'تجهيز البيانات من Excel وقواعد البيانات وربطها في نموذج واحد جاهز للتحليل.', en: 'Preparing data from Excel and databases and linking it into one model ready for analysis.' }, msg: { ar: 'أحتاج تجهيز بياناتنا ونمذجتها للتحليل.', en: 'I need our data prepared and modeled for analysis.' } },
   { ic: 'sheet', t: { ar: 'لوحات وتقارير Excel المتقدمة', en: 'Advanced Excel dashboards and reports' }, d: { ar: 'لوحات Excel لمتابعة المبيعات والأداء، بجداول وصيغ دقيقة.', en: 'Excel dashboards that track sales and performance, with accurate tables and formulas.' }, msg: { ar: 'أحتاج لوحة أو تقرير Excel متقدم.', en: 'I need an advanced Excel dashboard or report.' } },
   { ic: 'flow', t: { ar: 'توثيق العمليات وإعادة هندستها', en: 'Process mapping and reengineering' }, d: { ar: 'مخططات انسيابية وإجراءات تشغيل قياسية وتحسين لمسارات العمل.', en: 'Flowcharts, standard operating procedures and improved workflows.' }, msg: { ar: 'أحتاج توثيق عملياتنا وإعادة هندستها.', en: 'I need our processes documented and reengineered.' } },
-  { ic: 'gear', t: { ar: 'تخصيص Odoo ERP وربط الأنظمة', en: 'Odoo ERP customization and integration' }, d: { ar: 'تخصيص النظام لتبسيط الإجراءات وربطها ببعضها داخل الجهة.', en: 'Tailoring the system to streamline procedures and connect them across the organization.' }, msg: { ar: 'أحتاج تخصيص نظام Odoo ERP.', en: 'I need Odoo ERP customization.' } },
   { ic: 'board', t: { ar: 'متابعة المشاريع وأتمتة سير العمل', en: 'Project tracking and workflow automation' }, d: { ar: 'لوحات متابعة وسير عمل في Asana بأسلوب Agile لضمان التسليم في الموعد.', en: 'Tracking boards and workflows in Asana, Agile style, to keep delivery on time.' }, msg: { ar: 'أحتاج متابعة مشاريع وأتمتة لسير العمل.', en: 'I need project tracking and workflow automation.' } }
 ];
 
@@ -420,12 +425,12 @@ const STORY = [
     p: F('لوحات تفاعلية تُظهر ما يحدث الآن، وتوجّه الانتباه إلى ما يحتاج قراراً.', 'Interactive dashboards that show what is happening now and point attention to what needs a decision.'), icons: ['chart', 'pin', 'filter'] },
   { k: 'words', l: F('02 / نمذجة البيانات', '02 / Data modeling'), w: [F('نماذج', 'DATA'), F('البيانات', 'MODELS')], acc: 0, radial: true,
     p: F('أنظّف المصادر وأربطها في نموذج واحد، وأكتب مقاييس DAX يمكن الوثوق بها.', 'I clean the sources, join them into one model and write DAX measures you can trust.') },
-  { k: 'sys', l: F('03 / العمليات والأنظمة', '03 / Processes and systems'), core: 'ERP', w: [F('الأنظمة', 'SYSTEMS')],
-    p: F('أوثّق الإجراءات بمخططات انسيابية، وأربطها في Odoo ERP لتعمل الإدارات كمنظومة واحدة.', 'I document procedures as flowcharts and connect them in Odoo ERP so departments work as one system.') },
+  { k: 'ui', l: F('03 / تصميم الواجهات UI/UX', '03 / Interface design (UI/UX)'), w: [F('الواجهات', 'INTERFACES')],
+    p: F('أصمم واجهات وتجربة مستخدم لكل أنواع الأنظمة، من لوحات البيانات إلى المنصات وأنظمة ERP مثل Odoo، بتنسيق واضح وسهل الاستخدام.', 'I design interfaces and user experience for every kind of system, from data dashboards to platforms and ERP systems such as Odoo, with clear and easy-to-use layouts.') },
   { k: 'kpi', t: F('لوحة متابعة الأداء', 'Performance tracker'), live: F('مباشر', 'Live'),
     kpis: [{ n: 26, s: '+', t: F('لوحة Power BI', 'Power BI dashboards') }, { n: 103, s: '+', t: F('مخطط انسيابي', 'process flowcharts') }, { n: 95, s: '%', t: F('تسليم في الموعد', 'on-time delivery') }],
     foot: F('بيانات مترابطة · متابعة مستمرة · قرار أسرع', 'Connected data · continuous tracking · faster decisions') },
-  { k: 'final', l: F('هذا ما أقدّمه', "That's what I deliver"), w: [F('قرارات', 'CLEAR'), F('واضحة.', 'DECISIONS.')], tags: 'POWER BI · DAX · SQL · ODOO ERP',
+  { k: 'final', l: F('هذا ما أقدّمه', "That's what I deliver"), w: [F('قرارات', 'CLEAR'), F('واضحة.', 'DECISIONS.')], tags: 'POWER BI · UI/UX · DAX · SQL',
     p: F('ليست أرقاماً متفرقة، بل صورة واحدة واضحة.', 'Not scattered numbers. One clear picture.'), p2: F('ليست تقارير فقط، بل قرارات تُبنى عليها.', 'Not just reports. Decisions you can act on.') }
 ];
 const PROCESS = {
@@ -434,7 +439,7 @@ const PROCESS = {
   pb: F('لكل خطوة هدف.', 'Every step has a purpose.'),
   icons: ['target', 'db', 'chart', 'check']
 };
-const FT_BUILD = [F('لوحات Power BI', 'Power BI dashboards'), F('نمذجة البيانات', 'Data modeling'), F('تحسين العمليات', 'Process improvement'), F('أنظمة Odoo ERP', 'Odoo ERP systems')];
+const FT_BUILD = [F('لوحات Power BI', 'Power BI dashboards'), F('تصميم واجهات UI/UX', 'UI/UX interface design'), F('نمذجة البيانات', 'Data modeling'), F('تحسين العمليات', 'Process improvement')];
 
 /* Portfolio: n = image number (assets/dNN.jpg, tNN.jpg). Order = featured order. */
 const THEMES = [

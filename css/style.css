@@ -256,6 +256,12 @@ html[lang=en] .sc-big{letter-spacing:-.04em;text-transform:uppercase}
 .sysd .nd.a{fill:var(--acc-l)}
 .sysd .core{fill:rgba(47,123,255,.1);stroke:rgba(102,168,255,.6)}
 .sysd text{fill:var(--acc-l);stroke:none;font:700 15px var(--font-d);text-anchor:middle;dominant-baseline:central}
+.uiw{width:min(400px,84vw);height:auto;overflow:visible}
+.uiw .ln{stroke:rgba(140,185,255,.6);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--v,0))}
+.uiw .ln.a{stroke:var(--acc-l);stroke-width:2.2;filter:drop-shadow(0 0 5px var(--acc))}
+.uiw .nd{fill:rgba(140,185,255,.6);stroke:none}
+.uiw .nd.a{fill:var(--acc-l)}
+.uiw .ptr{fill:#fff;stroke:#0B1C40;stroke-width:1;opacity:var(--v,0);transform:translate(calc((1 - var(--v,0))*40px),calc((1 - var(--v,0))*30px))}
 .kcard{width:min(680px,92vw);padding:22px 24px;border-radius:20px;background:linear-gradient(180deg,rgba(15,25,46,.92),rgba(8,13,26,.92));border:1px solid var(--line2);box-shadow:0 40px 90px -40px rgba(47,123,255,.6);text-align:start;display:grid;gap:16px}
 .k-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.86rem;color:var(--mute)}
 .k-head b{color:var(--acc-l);font-family:var(--font-d);font-weight:600}

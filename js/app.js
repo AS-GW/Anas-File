@@ -104,6 +104,8 @@
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',
     medal: '<circle cx="12" cy="14" r="6"/><path d="M8.5 9.2L6 3h4l2 4 2-4h4l-2.5 6.2"/><path d="M12 11.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/>',
     cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>',
+    layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+    cursor: '<path d="M5 3l14 7-6 2-2 6z"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'
   };
   const ico = (n, cls = 'ico') => { const s = h('span', { class: cls, 'aria-hidden': 'true' }); s.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[n] + '</svg>'; return s; };
@@ -303,12 +305,15 @@
           for (let k = 0; k < 24; k++) { const a = k * 15 * Math.PI / 180, r2 = k % 6 ? 44 : 47; ticks += `<line class="tick" x1="${(50 + Math.cos(a) * 40).toFixed(1)}" y1="${(50 + Math.sin(a) * 40).toFixed(1)}" x2="${(50 + Math.cos(a) * r2).toFixed(1)}" y2="${(50 + Math.sin(a) * r2).toFixed(1)}"/>`; }
           sc.append(h('div', { class: 'radial', 'aria-hidden': 'true' }, svgEl(ticks + '<circle cx="50" cy="50" r="30"/><path d="M38 51l8 8 16-17" stroke-width="3"/>', 'viewBox="0 0 100 100"')));
         }
-      } else if (s.k === 'sys') {
-        const nodes = [[40, 34], [280, 34], [70, 132], [250, 132]];
-        let g = nodes.map(([x, y]) => `<line class="ln" x1="160" y1="78" x2="${x}" y2="${y}"/>`).join('') + '<line class="ln" x1="40" y1="104" x2="280" y2="104"/>';
-        g += nodes.map(([x, y], k) => `<circle class="nd${k % 2 ? ' a' : ''}" cx="${x}" cy="${y}" r="4.5"/>`).join('') + '<circle class="nd a" cx="40" cy="104" r="3.5"/><circle class="nd a" cx="280" cy="104" r="3.5"/>';
-        g += `<circle class="core" cx="160" cy="78" r="34"/><text x="160" y="78">${s.core}</text>`;
-        sc.append(h('p', { class: 'sc-l', text: L(s.l) }), svgEl(g, 'class="sysd" viewBox="0 0 320 150" aria-hidden="true"'),
+      } else if (s.k === 'ui') {
+        const P = 'pathLength="1"';
+        const g = `<rect class="ln" ${P} x="8" y="8" width="304" height="178" rx="12"/><line class="ln" ${P} x1="8" y1="34" x2="312" y2="34"/>`
+          + '<circle class="nd" cx="22" cy="21" r="3.5"/><circle class="nd" cx="33" cy="21" r="3.5"/><circle class="nd a" cx="44" cy="21" r="3.5"/>'
+          + `<line class="ln" ${P} x1="72" y1="34" x2="72" y2="186"/>` + [52, 68, 84, 100].map(y => `<line class="ln" ${P} x1="20" y1="${y}" x2="${y === 52 ? 60 : 52}" y2="${y}"/>`).join('')
+          + [86, 162, 238].map((x, k) => `<rect class="ln${k === 1 ? ' a' : ''}" ${P} x="${x}" y="46" width="64" height="40" rx="7"/>`).join('')
+          + `<rect class="ln" ${P} x="86" y="98" width="216" height="76" rx="8"/><polyline class="ln a" ${P} points="96,160 126,146 152,152 182,128 210,134 238,114 266,120 292,106"/>`
+          + '<path class="ptr" d="M200 66l16 8-7 2-2 7z"/>';
+        sc.append(h('p', { class: 'sc-l', text: L(s.l) }), svgEl(g, 'class="uiw" viewBox="0 0 320 194" aria-hidden="true"'),
           h('h3', { class: 'sc-big' }, h('span', { class: 'a', text: L(s.w[0]) })), h('p', { class: 'sc-p', text: L(s.p) }));
       } else if (s.k === 'kpi') {
         const p = chartPaths();
@@ -411,7 +416,7 @@
     bi: ['chart', 'fx', 'filter', 'db', 'nodes', 'pie', 'gauge', 'sheet', 'doc', 'spark'],
     ba: ['clip', 'cycle', 'flow', 'flow', 'doc', 'bolt'],
     sys: ['gear', 'link', 'shield', 'archive', 'board', 'loop', 'target'],
-    web: ['code', 'pen', 'palette'], cloud: ['cloud', 'lock'], str: ['bulb', 'target', 'coins', 'users']
+    web: ['layout', 'cursor', 'proj', 'gear', 'code', 'pen', 'palette'], cloud: ['cloud', 'lock'], str: ['bulb', 'target', 'coins', 'users']
   };
   function skillById(id) { const [g, i] = id.split(':'); const grp = SKILL_GROUPS.find(x => x.id === g); return { grp, sk: grp.skills[+i] }; }
   function renderSkills() {
@@ -713,7 +718,7 @@
     const hero = $('#top'), stage = $('#heroPhoto'), cv = $('#strap'), el = $('#badge'), card = $('#bCard');
     const ctx = cv.getContext('2d');
     const N = 14, G = 0.3, DAMP = 0.992, IT = 12, STEP = 1000 / 120;
-    const LABEL = 'ANAS MAHROUS  •  DATA ANALYST  •  ';
+    const LABEL = 'ANAS MAHROUS  •  DATA ANALYST  •  UI/UX DESIGNER  •  ';
     let W = 0, H = 0, dpr = 1, ax = 0, ay = -40, L = 12, arm = 200, sw = 14;
     let pts = [], B = null, drag = null, flip = 0, flipT = 0, tw = 0, running = false, visible = true, started = false, last = 0, acc = 0, raf = 0;
     const active = () => stage.offsetParent !== null;
