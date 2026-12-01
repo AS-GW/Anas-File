@@ -561,6 +561,9 @@ html.js .tl-item.in{opacity:1;transform:none}
 .bubble.bump{animation:bump .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes bump{from{transform:scale(.985);opacity:.6}}
 .form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.form-actions .btn{flex:1 1 90px;padding-inline:12px}
+.ct-lead{color:var(--mute);margin-block:-4px 4px}
+.send-h{margin-block-start:6px;color:var(--mute);font-size:.88rem}
 .fine{color:var(--mute2);font-size:.82rem}
 
 /* ---------- footer ---------- */

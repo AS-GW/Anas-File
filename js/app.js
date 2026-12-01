@@ -617,27 +617,22 @@
       h('div', { class: 'chan rv', style: '--d:160ms' }, link(ME.li, true, body('li', T('ct_li'), T('ct_li_sub'), ME.liText))),
       h('div', { class: 'chan rv', style: '--d:240ms' }, h('button', { class: 'chan-link', type: 'button', onclick: () => copyText(ME.phone) }, body('phone', T('ct_phone'), T('ct_phone_sub'), ME.phone))));
     watch(c);
-    const a = $('#cAud'); a.textContent = '';
-    const RIC = { project: 'chart', consult: 'flow', other: 'chat' };
-    ['project', 'consult', 'other'].forEach(k => a.append(h('button', { class: 'reason', type: 'button', 'data-k': k, 'aria-pressed': S.cAud === k, onclick: () => { S.cAud = k; renderForm(); } },
-      ico(RIC[k], 'r-ic'), h('span', { text: T('aud_' + k) }))));
     renderForm();
   }
   function composeMsg() {
-    const body = S.fMsg.trim() || T('f_ph_msg'), out = [T('intro_' + S.cAud), '', body, ''];
-    if (S.fName.trim()) out.push(T('m_name') + ': ' + S.fName.trim());
-    if (S.fContact.trim()) out.push(T('m_contact') + ': ' + S.fContact.trim());
-    return out.join('\n').trim();
+    const out = [T('m_hello')];
+    if (S.fMsg.trim()) out.push('', S.fMsg.trim());
+    const who = [];
+    if (S.fName.trim()) who.push(T('m_name') + ': ' + S.fName.trim());
+    if (S.fContact.trim()) who.push(T('m_contact') + ': ' + S.fContact.trim());
+    if (who.length) out.push('', ...who);
+    return out.join('\n');
   }
   function renderForm() {
-    $$('#cAud .reason').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === S.cAud));
-    const txt = composeMsg(), pv = $('#fPreview');
-    if (pv.textContent !== txt) {
-      pv.textContent = txt;
-      if (!reduce) { pv.classList.remove('bump'); void pv.offsetWidth; pv.classList.add('bump'); }
-    }
-    $('#fMail').href = `mailto:${ME.email}?subject=${encodeURIComponent(T('aud_' + S.cAud))}&body=${encodeURIComponent(txt)}`;
+    const txt = composeMsg();
     $('#fWa').href = `https://wa.me/${ME.wa}?text=${encodeURIComponent(txt)}`;
+    $('#fMail').href = `mailto:${ME.email}?subject=${encodeURIComponent(T('mail_subject'))}&body=${encodeURIComponent(txt)}`;
+    $('#fCall').href = 'tel:' + ME.phone.replace(/[^+\d]/g, '');
   }
   function openComposer(aud, msg) {
     if (aud) S.cAud = aud;
@@ -920,7 +915,6 @@
     $('#fName').addEventListener('input', e => { S.fName = e.target.value; renderForm(); });
     $('#fContact').addEventListener('input', e => { S.fContact = e.target.value; renderForm(); });
     $('#fMsg').addEventListener('input', e => { S.fMsg = e.target.value; renderForm(); });
-    $('#fCopy').addEventListener('click', () => copyText(composeMsg()));
     $('#ctForm').addEventListener('submit', e => e.preventDefault());
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll, { passive: true });
