@@ -314,8 +314,8 @@ html[dir=rtl] .sc-arrow{transform:scaleX(-1)}
 .sc-arrow path{stroke-dasharray:120;stroke-dashoffset:calc(120*(1 - var(--v,0)))}
 
 /* ---------- work ---------- */
-.notice{display:flex;gap:14px;align-items:center;max-width:920px;margin:0 auto 30px;padding:14px 20px;border-radius:16px;border:1px solid rgba(102,168,255,.28);background:rgba(47,123,255,.07);color:#D6E3F8;font-size:.97rem;line-height:1.85}
-.n-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(47,123,255,.15);border:1px solid rgba(102,168,255,.35);color:var(--acc-l)}
+.notice{display:flex;gap:14px;align-items:center;max-width:920px;margin:0 auto 30px;padding:14px 20px;border-radius:16px;border:1px solid rgba(255,194,71,.38);background:rgba(255,194,71,.09);color:#F3E9D2;font-size:.97rem;line-height:1.85}
+.n-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,194,71,.16);border:1px solid rgba(255,194,71,.42);color:#FFC247}
 .n-ic svg{width:20px;height:20px}
 .notice span{text-wrap:pretty}
 .wcount{color:var(--mute2);font-size:.88rem;text-align:center;margin-block-end:18px}

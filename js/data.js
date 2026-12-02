@@ -122,7 +122,7 @@ const UI = {
   srv_request: { ar: 'اطلب هذه الخدمة', en: 'Request this service' },
   steps_h: { ar: 'كيف يسير المشروع', en: 'How a project runs' },
 
-  ct_h: { ar: 'لنعمل معاً', en: "Let's work together" },
+  ct_h: { ar: 'للتواصل', en: 'Contact' },
   ct_p: { ar: 'أقدّم خدمات تحليل البيانات ولوحات المؤشرات وتصميم واجهات الأنظمة (UI/UX) وتحسين العمليات. اختر ما تحتاجه واكتب رسالتك، ثم أرسلها عبر واتساب أو البريد.', en: 'I offer data analysis, KPI dashboards, system interface design (UI/UX) and process improvement. Pick what you need, write your message, then send it by WhatsApp or email.' },
   ct_wa_note: { ar: 'أسرع طريقة للتواصل', en: 'Fastest way to reach me' },
   ct_step1: { ar: 'ما الذي تحتاجه؟', en: 'What do you need?' },
@@ -537,6 +537,6 @@ const EDITABLE = [
   ['exp_h', 'experience', 0], ['exp_p', 'experience', 1],
   ['cred_h', 'credentials', 0], ['cred_p', 'credentials', 1],
   ['srv_h', 'services', 0], ['srv_p', 'services', 1], ['steps_h', 'services', 0],
-  ['ct_h', 'contact', 0], ['ct_p', 'contact', 1], ['ft_l1', 'contact', 0], ['ft_l2', 'contact', 0], ['ft_l3', 'contact', 0], ['ft_p', 'contact', 1], ['foot', 'contact', 0]
+  ['ct_h', 'contact', 0], ['ft_l1', 'contact', 0], ['ft_l2', 'contact', 0], ['ft_l3', 'contact', 0], ['ft_p', 'contact', 1], ['foot', 'contact', 0]
 ];
 const SECTIONS = ['about', 'work', 'impact', 'services', 'skills', 'experience', 'credentials', 'contact'];
