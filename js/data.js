@@ -87,7 +87,7 @@ const UI = {
   ev_proj: { ar: 'أعمال', en: 'Portfolio' },
 
   work_h: { ar: 'معرض الأعمال', en: 'Dashboard portfolio' },
-  work_p: { ar: '16 لوحة بيانات من مشاريع مختلفة، أصمم فيها المؤشرات والخرائط والفلاتر بما يخدم قرار الإدارة.', en: '16 dashboards from different projects, with KPIs, maps and filters designed around what management needs to decide.' },
+  work_p: { ar: '19 لوحة بيانات من مشاريع مختلفة، أصمم فيها المؤشرات والخرائط والفلاتر بما يخدم قرار الإدارة.', en: '19 dashboards from different projects, with KPIs, maps and filters designed around what management needs to decide.' },
   work_priv: { ar: 'نفيدكم بأن هذه اللوحات للاطلاع على أسلوب التصميم والتحليل فقط، وبياناتها سرية ولا يُعتدّ بها كأرقام رسمية. وحفاظاً على هذه السرية أُخفيت شعارات الجهات منها.', en: 'Please note that these dashboards are shown only to demonstrate design and analysis style. Their data is confidential and should not be taken as official figures. To protect that confidentiality, organization logos have been removed from them.' },
   work_search: { ar: 'ابحث في اللوحات', en: 'Search dashboards' },
   work_filter_aria: { ar: 'تصنيف اللوحات', en: 'Dashboard category' },
@@ -380,7 +380,7 @@ const EV = {
   cert_gd: { k: 'cert', o: '2023', items: [{ t: 'Experienced Graphic Designer Certificate', y: 2023, m: 12 }] },
   cert_gcp: { k: 'cert', o: '2022', items: [{ t: 'Google Cloud Architect Professional', y: 2022, m: 8 }] },
   cert_sec: { k: 'cert', o: '2021 – 2022', items: [{ t: 'Google IT Support Professional Certificate', y: 2022, m: 2 }, { t: 'IBM Cybersecurity Fundamentals', y: 2021, m: 12 }] },
-  portfolio: { k: 'proj', o: { ar: 'معرض الأعمال', en: 'Portfolio' }, t: { ar: '16 لوحة بيانات في معرض الأعمال أدناه', en: '16 dashboards in the portfolio section' }, go: '#work' }
+  portfolio: { k: 'proj', o: { ar: 'معرض الأعمال', en: 'Portfolio' }, t: { ar: '19 لوحة بيانات في معرض الأعمال أدناه', en: '19 dashboards in the portfolio section' }, go: '#work' }
 };
 
 /* Certificates: c = category, [year, month] */
@@ -465,6 +465,15 @@ const WORK_ORG = {
   demo: { ar: 'بيانات تجريبية', en: 'Sample data' }
 };
 const WORK0 = [
+  { id: 'w16', n: 16, th: 'finance', org: 'gov', t: F('التقرير المالي لوحدة أعمال قطاعية', 'Business Unit Financial Report'),
+    d: F('يعرض إجمالي المبالغ ومتوسطها حسب الوحدة والتصنيف، مع التوزيع الشهري ومقارنة وحدات الأعمال، وفلاتر للوحدة والشهر.', 'Shows total and average amounts by unit and category, with the monthly distribution, a comparison of business units, and unit and month filters.'),
+    ft: [F('بطاقات مؤشرات مصوّرة', 'Illustrated KPI cards'), F('الاتجاه الشهري', 'Monthly trend'), F('مقارنة الوحدات', 'Unit comparison')] },
+  { id: 'w17', n: 17, th: 'ops', org: 'pv', t: F('لوحة بيانات الحج', 'Hajj Operations Dashboard'),
+    d: F('تعرض أعداد الحجاج والعقود والفنادق والجنسيات والمنظمين، مع فلاتر للتواريخ والفنادق والعقود، وأزرار تنقل بين صفحات اللوحة.', 'Shows pilgrims, contracts, hotels, nationalities and organizers, with filters for dates, hotels and contracts, and buttons that move between dashboard pages.'),
+    ft: [F('تنقل بين الصفحات', 'Page navigation'), F('فلاتر الجنسيات', 'Nationality filters'), F('مؤشرات رئيسية', 'Headline KPIs')] },
+  { id: 'w18', n: 18, th: 'ops', org: 'pv', t: F('تدفق وصول الحجاج والقدرة التشغيلية', 'Pilgrim Arrival Flow and Capacity'),
+    d: F('تحلل وصول الحجاج والرحلات حسب اليوم وفترات الوقت، لتقييم القدرة التشغيلية وتحديد أيام وأوقات الذروة.', 'Analyzes pilgrim and flight arrivals by day and time of day, to assess operating capacity and spot peak days and hours.'),
+    ft: [F('توزيع يومي', 'Daily distribution'), F('فترات اليوم', 'Time-of-day periods'), F('أيام الذروة', 'Peak days')] },
   { id: 'w0', n: 0, th: 'ops', org: 'gov', t: F('لوحة متابعة الأراضي', 'Land Portfolio Tracking'),
     d: F('تتابع حالة الأراضي حسب القطاع: الوثائق والاحتياج والنطاق العمراني، مع خريطة تفاعلية وفلاتر للقطاعات.', 'Tracks land parcels by sector: documentation, need and urban-boundary status, with an interactive map and sector filters.'),
     ft: [F('خريطة تفاعلية', 'Interactive map'), F('فلاتر القطاعات', 'Sector filters'), F('حالة الوثائق', 'Document status')] },
@@ -516,7 +525,7 @@ const WORK0 = [
 ];
 
 /* natural size of every full dashboard image, so the page does not jump while they load */
-const DIM = {0:[1303,737],1:[1431,804],2:[1502,842],3:[1050,582],4:[1800,1006],5:[1800,1011],6:[1800,1010],7:[1364,767],8:[1367,765],9:[1800,1008],10:[1623,912],11:[1698,919],12:[1363,769],13:[1625,908],14:[1367,765],15:[1272,713]};
+const DIM = {0:[1303,737],1:[1431,804],2:[1502,842],3:[1050,582],4:[1800,1006],5:[1800,1011],6:[1800,1010],7:[1364,767],8:[1367,765],9:[1800,1008],10:[1623,912],11:[1698,919],12:[1363,769],13:[1625,908],14:[1367,765],15:[1272,713],16:[1322,742],17:[1323,747],18:[1326,747]};
 
 /* Fields the content manager can edit: [uiKey, group, long?] */
 const EDITABLE = [
