@@ -318,14 +318,19 @@ const SKILL_GROUPS = [
     { n: { ar: 'لوحات المؤشرات وتقارير KPI', en: 'Dashboards and KPI reporting' }, ev: ['portfolio', 'kw_dash', 'mda_fin', 'ret_dash'] },
     { n: { ar: 'Excel المتقدم', en: 'Advanced Excel' }, ev: ['ret_dash', 'ret_sales', 'ret_entry'] },
     { n: 'Microsoft Office', ev: [] },
-    { n: { ar: 'التحليلات المدعومة بالذكاء الاصطناعي', en: 'AI-assisted analytics' }, ev: ['cert_ai'] }
+    { n: { ar: 'التحليلات المدعومة بالذكاء الاصطناعي', en: 'AI-assisted analytics' }, ev: ['cert_ai'] },
+    { n: { ar: 'سرد القصص بالبيانات', en: 'Data storytelling' }, ev: ['portfolio', 'mda_rep'] }
   ] },
-  { id: 'web', t: { ar: 'تصميم الواجهات وتجربة المستخدم (UI/UX)', en: 'UI/UX design' }, fb: ['portfolio', 'kw_web'], skills: [
+  { id: 'web', t: { ar: 'التصميم وتجربة المستخدم (UI/UX)', en: 'Design and UI/UX' }, fb: ['portfolio', 'kw_web'], skills: [
     { n: { ar: 'تصميم واجهات المستخدم (UI)', en: 'User interface design (UI)' }, ev: ['portfolio', 'kw_web'] },
     { n: { ar: 'تجربة المستخدم (UX)', en: 'User experience (UX)' }, ev: [] },
+    { n: { ar: 'النماذج الأولية والإطارات السلكية', en: 'Wireframing and prototyping' }, ev: [] },
     { n: { ar: 'تنسيق الواجهات وأنظمة التصميم', en: 'Layout and design systems' }, ev: ['portfolio'] },
     { n: { ar: 'واجهات الأنظمة وERP، ومنها Odoo', en: 'System and ERP interfaces, Odoo included' }, ev: ['kw_odoo'] },
     { n: { ar: 'تطوير الواجهات (HTML, CSS, JavaScript)', en: 'Front-end build (HTML, CSS, JavaScript)' }, ev: ['kw_web', 'cert_web'] },
+    { n: { ar: 'تصميم التقارير والإنفوجرافيك', en: 'Report and infographic design' }, ev: ['kw_role', 'cert_gd'] },
+    { n: { ar: 'التصميم الجرافيكي', en: 'Graphic design' }, ev: ['kw_role', 'cert_gd'] },
+    { n: { ar: 'مونتاج الفيديو', en: 'Video editing' }, ev: [] },
     { n: 'Adobe Creative Suite', ev: ['kw_role', 'cert_gd'] },
     { n: 'Canva', ev: ['kw_role'] }
   ] },
@@ -354,6 +359,7 @@ const SKILL_GROUPS = [
     { n: { ar: 'التفكير النقدي', en: 'Critical thinking' }, ev: [] },
     { n: { ar: 'التخطيط الاستراتيجي', en: 'Strategic planning' }, ev: ['mda_rep', 'kw_dash'] },
     { n: { ar: 'التحليل المالي', en: 'Financial analysis' }, ev: ['mda_fin', 'mda_rep', 'ret_sales'] },
+    { n: { ar: 'دعم اتخاذ القرار', en: 'Decision support' }, ev: ['mda_rep', 'kw_dash'] },
     { n: { ar: 'التعاون بين الإدارات', en: 'Cross-functional collaboration' }, ev: ['kw_flow'] }
   ] }
 ];

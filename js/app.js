@@ -59,6 +59,9 @@
   const monthsBetween = r => { const e = r.e || [NY, NM]; return (e[0] * 12 + e[1]) - (r.s[0] * 12 + r.s[1]) + 1; };
 
   const ICONS = {
+    wire: '<rect x="3" y="4" width="18" height="16" rx="2" stroke-dasharray="3 2.2"/><path d="M3 9h18M9 9v11"/>',
+    shapes: '<circle cx="8" cy="8" r="4.5"/><rect x="12" y="12" width="8.5" height="8.5" rx="1.5"/><path d="M15.5 3l4 6.5h-8z"/>',
+    story: '<path d="M4 18l5-6 4 3 7-9"/><path d="M4 4h7M4 7.5h4"/><circle cx="20" cy="6" r="1.6"/>',
     chart: '<path d="M5 20v-7M12 20V5M19 20v-10M3 20h18"/>',
     flow: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M10 6h4a3 3 0 013 3v6"/>',
     gear: '<path d="M4 6h8M16 6h4M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
@@ -416,10 +419,10 @@
   /* ---------- skills: a grid of tiles ---------- */
   const GROUP_COLOR = { bi: '#4D9BFF', ba: '#2DD4BF', sys: '#A78BFA', web: '#F472B6', cloud: '#38BDF8', str: '#FBBF24' };
   const SKILL_ICON = {
-    bi: ['chart', 'fx', 'filter', 'db', 'nodes', 'pie', 'gauge', 'sheet', 'doc', 'spark'],
+    bi: ['chart', 'fx', 'filter', 'db', 'nodes', 'pie', 'gauge', 'sheet', 'doc', 'spark', 'story'],
     ba: ['clip', 'cycle', 'flow', 'flow', 'doc', 'bolt'],
     sys: ['gear', 'link', 'shield', 'archive', 'board', 'loop', 'target'],
-    web: ['layout', 'cursor', 'proj', 'gear', 'code', 'pen', 'palette'], cloud: ['cloud', 'lock'], str: ['bulb', 'target', 'coins', 'users']
+    web: ['layout', 'cursor', 'wire', 'proj', 'gear', 'code', 'report', 'shapes', 'film', 'pen', 'palette'], cloud: ['cloud', 'lock'], str: ['bulb', 'target', 'coins', 'decide', 'users']
   };
   function skillById(id) { const [g, i] = id.split(':'); const grp = SKILL_GROUPS.find(x => x.id === g); return { grp, sk: grp.skills[+i] }; }
   function renderSkills() {

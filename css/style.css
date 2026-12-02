@@ -262,6 +262,7 @@ html[dir=ltr] .story-bar b{--from:left}
 .sc-l{color:var(--mute2);font-size:.88rem}
 .sc-big{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em;font-family:var(--font-d);font-weight:800;font-size:clamp(2.8rem,9.4vw,8.2rem);line-height:1.1;color:#fff}
 html[lang=en] .sc-big{letter-spacing:-.04em;text-transform:uppercase}
+html[lang=ar] .sc-big{line-height:1.55;font-size:min(clamp(2.6rem,8.6vw,7.4rem),17vh)}
 .sc-big.join{gap:0}
 .sc-big .a,.sc-fin .a{padding-block:.25em .2em;margin-block:-.25em -.2em;background:var(--text-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(47,123,255,.35))}
 .sc-p{max-width:56ch;color:var(--mute);font-size:clamp(.98rem,1.5vw,1.12rem)}
@@ -307,6 +308,7 @@ html[dir=ltr] .k b{justify-content:flex-start}
 .k-foot i{width:6px;height:6px;border-radius:50%;background:var(--acc-l)}
 .sc-fin{display:grid;font-family:var(--font-d);font-weight:800;font-size:clamp(3rem,10vw,8.6rem);line-height:1.12;color:#fff}
 html[lang=en] .sc-fin{line-height:.98}
+html[lang=ar] .sc-fin{line-height:1.48;font-size:min(clamp(2.8rem,9vw,7.4rem),12.5vh)}
 html[lang=en] .sc-fin{letter-spacing:-.04em;text-transform:uppercase}
 .sc-tags{color:var(--mute2);font-size:.8rem;letter-spacing:.28em;direction:ltr}
 .sc-arrow{width:90px;height:20px;color:var(--acc)}
