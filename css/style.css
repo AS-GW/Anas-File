@@ -366,6 +366,9 @@ html[dir=rtl] .read svg{transform:scaleX(-1)}
 .cd dt{color:var(--mute2);font-size:.8rem}
 .cd dd{font-weight:600}
 .dlg.small{width:min(620px,calc(100vw - 28px))}
+.dlg.mid{width:min(880px,calc(100vw - 28px))}
+.dlg .sk-detail{margin:0;padding:6px 0 0;background:none;border:0}
+.dlg .sk-detail-head{padding-inline-end:52px}
 .dlg-form{width:min(760px,calc(100vw - 28px))}
 
 /* ---------- impact numbers ---------- */

@@ -29,7 +29,7 @@
 
   const S = {
     lang: store.get('am-lang2') === 'ar' ? 'ar' : 'en',
-    impOrg: 'all', sk: 'bi:0', skG: 'all', wTheme: 'all', cCat: 'all',
+    impOrg: 'all', skG: 'all', wTheme: 'all', cCat: 'all',
     cAud: 'project', fName: '', fContact: '', fMsg: '',
     open: { kw: true }
   };
@@ -436,18 +436,17 @@
     let n = 0;
     SKILL_GROUPS.filter(g => S.skG === 'all' || g.id === S.skG).forEach(g => g.skills.forEach((s, i) => {
       const id = g.id + ':' + i, ev = Math.min(4, s.ev.length);
-      wrap.append(h('button', { class: 'sk-tile rv', type: 'button', 'data-sk': id, 'aria-pressed': S.sk === id, style: `--c:${GROUP_COLOR[g.id]};--d:${(n++ % 6) * 55}ms`,
-        onclick: () => { S.sk = id; skSync(); skPanel(true); } },
+      wrap.append(h('button', { class: 'sk-tile rv', type: 'button', 'data-sk': id, 'aria-haspopup': 'dialog', style: `--c:${GROUP_COLOR[g.id]};--d:${(n++ % 6) * 55}ms`,
+        onclick: () => openSkill(id) },
         ico(SKILL_ICON[g.id][i] || 'spark', 'k-ic'), h('span', { text: L(s.n) }),
         ev ? h('span', { class: 'dots', 'aria-hidden': 'true' }, Array.from({ length: ev }, () => h('i'))) : null));
     }));
     watch(wrap);
-    skPanel(false);
   }
-  function skSync() { $$('#skTiles .sk-tile').forEach(c => c.setAttribute('aria-pressed', c.dataset.sk === S.sk)); }
-  function skPanel(scroll) {
-    const { grp, sk } = skillById(S.sk);
-    const p = $('#skPanel'); p.textContent = '';
+  function openSkill(id) {
+    const { grp, sk } = skillById(id);
+    const body = $('#dlgBody'); body.textContent = '';
+    const p = h('div', { class: 'sk-detail' }); body.append(p);
     const own = sk.ev.length > 0, ids = own ? sk.ev : grp.fb;
     p.append(
       h('div', { class: 'sk-detail-head' }, h('div', null, h('h3', { text: L(sk.n) }), h('span', { class: 'tag', text: L(grp.t) })),
@@ -458,12 +457,10 @@
         return h('li', { style: `--d:${i * 70}ms` }, ico(e.k === 'cert' ? 'cert' : e.k === 'proj' ? 'proj' : 'work'),
           h('div', null, h('b', { text: T('ev_' + e.k) + ' · ' + L(e.o) }),
             e.items ? h('span', null, e.items.map(it => h('span', { class: 'ev-line' }, h('bdi', { dir: 'ltr', text: it.t }), h('em', { text: fmtYM(it.y, it.m) })))) : h('span', { text: L(e.t) }),
-            e.go ? h('a', { class: 'linkbtn', href: e.go, text: T('sk_see_work') }) : null));
+            e.go ? h('a', { class: 'linkbtn', href: e.go, 'data-close': '', text: T('sk_see_work') }) : null));
       })));
-    if (scroll) {
-      const r = p.getBoundingClientRect();
-      if (r.top > innerHeight - 140 || r.bottom < 80) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    }
+    dlg.setAttribute('aria-label', L(sk.n));
+    showDlg(dlg, 'mid');
   }
 
   /* ---------- portfolio ---------- */
@@ -498,12 +495,17 @@
   let cursorOn = false;
   function showDlg(d, cls) {
     d.classList.toggle('small', cls === 'small');
+    d.classList.toggle('mid', cls === 'mid');
     root.classList.remove('cur-on');
     if (!d.open) d.showModal();
   }
   [dlg, composer].forEach(d => {
     d.addEventListener('close', () => { if (cursorOn && !$('dialog[open]')) root.classList.add('cur-on'); });
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('click', e => {
+      const go = e.target.closest('a[href^="#"][data-close]');
+      if (go) { e.preventDefault(); d.close(); const t = $(go.getAttribute('href')); if (t) setTimeout(() => t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 30); return; }
+      if (e.target === d || e.target.closest('[data-close]')) d.close();
+    });
   });
   function openWork(w) {
     const th = THEMES.find(t => t.id === w.th), body = $('#dlgBody');

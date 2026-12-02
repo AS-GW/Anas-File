@@ -540,7 +540,7 @@ const EDITABLE = [
   ['work_h', 'work', 0], ['work_p', 'work', 1], ['work_priv', 'work', 1],
   ['impact_h', 'impact', 0], ['impact_p', 'impact', 0],
   ['sk_h', 'skills', 0], ['sk_p', 'skills', 1],
-  ['exp_h', 'experience', 0], ['exp_p', 'experience', 1],
+  ['exp_h', 'experience', 0],
   ['cred_h', 'credentials', 0], ['cred_p', 'credentials', 1],
   ['srv_h', 'services', 0], ['srv_p', 'services', 1], ['steps_h', 'services', 0],
   ['ct_h', 'contact', 0], ['ft_l1', 'contact', 0], ['ft_l2', 'contact', 0], ['ft_l3', 'contact', 0], ['ft_p', 'contact', 1], ['foot', 'contact', 0]
