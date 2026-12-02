@@ -670,10 +670,6 @@
 
   /* ---------- footer ---------- */
   function renderFooter() {
-    const nav = $('#ftNav'); nav.textContent = '';
-    $$('#menu a').forEach(a => { if (!a.hidden) nav.append(h('li', null, h('a', { href: a.getAttribute('href'), text: a.textContent }))); });
-    const b = $('#ftBuild'); b.textContent = '';
-    FT_BUILD.forEach(x => b.append(h('li', { text: L(x) })));
     const s = $('#ftSoc'); s.textContent = ''; s.append(...socialLinks('soc'));
   }
 
