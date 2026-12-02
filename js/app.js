@@ -106,6 +106,9 @@
     cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>',
     layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
     cursor: '<path d="M5 3l14 7-6 2-2 6z"/>',
+    report: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><circle cx="10.5" cy="12.5" r="2.5"/><path d="M10.5 10v2.5h2.5M15 11h1.5M15 14h1.5M9 18h7"/>',
+    film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/><path d="M10.5 10l3.5 2-3.5 2z"/>',
+    decide: '<path d="M12 21v-7"/><path d="M12 14L6.5 8.5M12 14l5.5-5.5"/><path d="M4 6.5V9h2.5M20 6.5V9h-2.5"/><circle cx="12" cy="4.5" r="1.5"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'
   };
   const ico = (n, cls = 'ico') => { const s = h('span', { class: cls, 'aria-hidden': 'true' }); s.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[n] + '</svg>'; return s; };
@@ -560,7 +563,7 @@
   }
 
   /* ---------- services + process ---------- */
-  const SRV_COLOR = [['#1F5FE0', '#6FA8FF'], ['#0B7FB0', '#4FD1F5'], ['#5B3FD6', '#A792FF'], ['#0A6FB8', '#5BB8F5'], ['#4338CA', '#8F8CFF'], ['#0E7C70', '#4FD8C4']];
+  const SRV_COLOR = [['#1F5FE0', '#6FA8FF'], ['#C0367A', '#F58FC0'], ['#0B7FB0', '#4FD1F5'], ['#B4630E', '#F5B45B'], ['#5B3FD6', '#A792FF'], ['#0A6FB8', '#5BB8F5'], ['#4338CA', '#8F8CFF'], ['#0E7C70', '#4FD8C4'], ['#9A2FB8', '#D08CF5']];
   function renderServices() {
     const s = $('#srv'); s.textContent = '';
     SERVICES_V.forEach((x, i) => {
