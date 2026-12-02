@@ -527,7 +527,7 @@ const EDITABLE = [
   ['sk_h', 'skills', 0], ['sk_p', 'skills', 1],
   ['exp_h', 'experience', 0], ['exp_p', 'experience', 1],
   ['cred_h', 'credentials', 0], ['cred_p', 'credentials', 1],
-  ['srv_h', 'services', 0], ['srv_p', 'services', 1], ['steps_h', 'services', 0], ['srv_cta_t', 'services', 0], ['srv_cta_d', 'services', 1],
+  ['srv_h', 'services', 0], ['srv_p', 'services', 1], ['steps_h', 'services', 0],
   ['ct_h', 'contact', 0], ['ct_p', 'contact', 1], ['ft_l1', 'contact', 0], ['ft_l2', 'contact', 0], ['ft_l3', 'contact', 0], ['ft_p', 'contact', 1], ['foot', 'contact', 0]
 ];
 const SECTIONS = ['about', 'work', 'impact', 'services', 'skills', 'experience', 'credentials', 'contact'];
